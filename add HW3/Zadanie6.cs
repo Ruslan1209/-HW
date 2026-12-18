@@ -2,13 +2,12 @@ using System;
 
 class Shop
 {
-    private string name;        // название магазина
-    private string address;     // адрес
-    private string profile;     // описание профиля магазина
-    private string phone;       // контактный телефон
-    private string email;       // контактный e-mail
-
-    // Метод для ввода данных
+    private string name;        
+    private string address;     
+    private string profile;   
+    private string phone;       
+    private string email;    
+  
     public void Input()
     {
         Console.Write("Название магазина: ");
@@ -27,7 +26,6 @@ class Shop
         email = Console.ReadLine();
     }
 
-    // Метод для вывода данных
     public void Output()
     {
         Console.WriteLine("Название: " + name);
@@ -37,7 +35,6 @@ class Shop
         Console.WriteLine("E-mail: " + email);
     }
 
-    // Доступ к отдельным полям через методы класса
     public string GetName() { return name; }
     public void SetName(string value) { name = value; }
 
