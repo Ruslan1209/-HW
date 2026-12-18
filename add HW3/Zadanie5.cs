@@ -2,13 +2,12 @@ using System;
 
 class Magazine
 {
-    private string name;        // название журнала
-    private string foundation;  // год основания
-    private string description; // описание журнала
-    private string phone;       // контактный телефон
-    private string email;       // контактный e-mail
+    private string name;      
+    private string foundation; 
+    private string description; 
+    private string phone;      
+    private string email;       
 
-    // Метод для ввода данных
     public void Input()
     {
         Console.Write("Название журнала: ");
@@ -26,8 +25,6 @@ class Magazine
         Console.Write("Контактный e-mail: ");
         email = Console.ReadLine();
     }
-
-    // Метод для вывода данных
     public void Output()
     {
         Console.WriteLine("Название: " + name);
@@ -36,8 +33,6 @@ class Magazine
         Console.WriteLine("Телефон: " + phone);
         Console.WriteLine("E-mail: " + email);
     }
-
-    // Доступ к отдельным полям через методы класса
     public string GetName() { return name; }
     public void SetName(string value) { name = value; }
 
