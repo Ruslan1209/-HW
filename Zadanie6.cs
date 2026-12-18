@@ -2,11 +2,11 @@ using System;
 
 class Shop
 {
-    private string name;        // название магазина
-    private string address;     // адрес
-    private string profile;     // описание профиля магазина
-    private string phone;       // контактный телефон
-    private string email;       // контактный e-mail
+    private string name;        
+    private string address;     
+    private string profile;     
+    private string phone;       
+    private string email;      
 
     // Метод для ввода данных
     public void Input()
