@@ -2,12 +2,12 @@ using System;
 
 class Website
 {
-    private string name;        // название сайта
-    private string path;        // путь к сайту
-    private string description; // описание сайта
-    private string ipAddress;   // ip адрес сайта
+    private string name;       
+    private string path;       
+    private string description;
+    private string ipAddress;   
 
-    // Метод для ввода данных
+
     public void Input()
     {
         Console.Write("Название сайта: ");
@@ -22,8 +22,6 @@ class Website
         Console.Write("IP адрес сайта: ");
         ipAddress = Console.ReadLine();
     }
-
-    // Метод для вывода данных
     public void Output()
     {
         Console.WriteLine("Название: " + name);
@@ -31,8 +29,6 @@ class Website
         Console.WriteLine("Описание: " + description);
         Console.WriteLine("IP адрес: " + ipAddress);
     }
-
-    // Доступ к отдельным полям через методы класса
     public string GetName() { return name; }
     public void SetName(string value) { name = value; }
 
