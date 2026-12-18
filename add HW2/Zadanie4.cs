@@ -2,7 +2,6 @@ using System;
 
 class Program
 {
-    // Ввод матрицы с клавиатуры
     static double[,] InputMatrix(int rows, int cols, string name)
     {
         double[,] matrix = new double[rows, cols];
@@ -17,8 +16,6 @@ class Program
         }
         return matrix;
     }
-
-    // Вывод матрицы на экран
     static void PrintMatrix(double[,] matrix)
     {
         for (int i = 0; i < matrix.GetLength(0); i++)
@@ -31,7 +28,6 @@ class Program
         }
     }
 
-    // Умножение матрицы на число
     static double[,] MultiplyByNumber(double[,] matrix, double number)
     {
         double[,] result = new double[matrix.GetLength(0), matrix.GetLength(1)];
@@ -45,7 +41,6 @@ class Program
         return result;
     }
 
-    // Сложение матриц (они должны быть одинакового размера)
     static double[,] AddMatrices(double[,] a, double[,] b)
     {
         double[,] result = new double[a.GetLength(0), a.GetLength(1)];
@@ -59,7 +54,6 @@ class Program
         return result;
     }
 
-    // Произведение матриц (число столбцов A = числу строк B)
     static double[,] MultiplyMatrices(double[,] a, double[,] b)
     {
         double[,] result = new double[a.GetLength(0), b.GetLength(1)];
@@ -79,7 +73,7 @@ class Program
 
     static void Main()
     {
-        // Вводим две квадратные матрицы 2 на 2, чтобы всё было просто
+
         double[,] a = InputMatrix(2, 2, "A");
         Console.WriteLine();
         double[,] b = InputMatrix(2, 2, "B");
