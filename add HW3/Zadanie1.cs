@@ -2,16 +2,15 @@ using System;
 
 class Zadanie1
 {
-    // Метод рисует квадрат из символа
     static void DrawSquare(int side, char symbol)
     {
-        for (int i = 0; i < side; i++)          // строки
+        for (int i = 0; i < side; i++)        
         {
-            for (int j = 0; j < side; j++)      // столбцы
+            for (int j = 0; j < side; j++)      
             {
                 Console.Write(symbol);
             }
-            Console.WriteLine();                // переход на новую строку
+            Console.WriteLine();               
         }
     }
 
