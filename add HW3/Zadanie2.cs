@@ -2,20 +2,19 @@ using System;
 
 class Zadanie2
 {
-    // Метод возвращает true, если число - палиндром
     static bool IsPalindrome(int number)
     {
-        string text = number.ToString();        // превращаем число в строку
+        string text = number.ToString();      
 
         // идём с двух концов строки навстречу друг другу
         for (int i = 0; i < text.Length / 2; i++)
         {
             if (text[i] != text[text.Length - 1 - i])
             {
-                return false;                   // символы разные - не палиндром
+                return false;                
             }
         }
-        return true;                            // все пары совпали - палиндром
+        return true;                         
     }
 
     static void Main()
