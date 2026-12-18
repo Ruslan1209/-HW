@@ -2,7 +2,6 @@ using System;
 
 class Program
 {
-    // Метод шифрует строку шифром Цезаря со сдвигом shift
     static string Encrypt(string text, int shift)
     {
         string result = "";
@@ -10,8 +9,6 @@ class Program
         for (int i = 0; i < text.Length; i++)
         {
             char c = text[i];
-
-            // Сдвигаем только английские буквы, остальные оставляем как есть
             if (c >= 'a' && c <= 'z')
             {
                 c = (char)('a' + (c - 'a' + shift + 26) % 26);
@@ -26,8 +23,6 @@ class Program
 
         return result;
     }
-
-    // Метод расшифровывает строку — сдвигаем назад
     static string Decrypt(string text, int shift)
     {
         return Encrypt(text, -shift);
