@@ -2,10 +2,10 @@ using System;
 
 class Website
 {
-    private string name;        // название сайта
-    private string path;        // путь к сайту
-    private string description; // описание сайта
-    private string ipAddress;   // ip адрес сайта
+    private string name;       
+    private string path;        
+    private string description;
+    private string ipAddress;   
 
     // Метод для ввода данных
     public void Input()
