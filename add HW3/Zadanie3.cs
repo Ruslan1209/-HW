@@ -2,10 +2,8 @@ using System;
 
 class Zadanie3
 {
-    // Метод убирает из оригинального массива все числа из массива фильтра
     static int[] FilterArray(int[] original, int[] filter)
     {
-        // 1) считаем, сколько чисел останется
         int count = 0;
         for (int i = 0; i < original.Length; i++)
         {
@@ -23,8 +21,6 @@ class Zadanie3
                 count++;
             }
         }
-
-        // 2) создаём новый массив нужного размера и заполняем его
         int[] result = new int[count];
         int index = 0;
         for (int i = 0; i < original.Length; i++)
