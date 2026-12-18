@@ -8,7 +8,7 @@ class Program
         string text = Console.ReadLine();
 
         string result = "";
-        bool newSentence = true; // мы в начале предложения?
+        bool newSentence = true;
 
         for (int i = 0; i < text.Length; i++)
         {
@@ -16,7 +16,6 @@ class Program
 
             if (newSentence && char.IsLetter(c))
             {
-                // первая буква предложения — делаем заглавной
                 result = result + char.ToUpper(c);
                 newSentence = false;
             }
@@ -25,7 +24,6 @@ class Program
                 result = result + c;
             }
 
-            // точка, вопросительный или восклицательный знак = конец предложения
             if (c == '.' || c == '!' || c == '?')
             {
                 newSentence = true;
