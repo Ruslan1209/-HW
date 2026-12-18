@@ -10,15 +10,14 @@ class Program
         Console.Write("Введите недопустимое слово: ");
         string badWord = Console.ReadLine();
 
-        int count = 0;   // сколько раз заменили слово
+        int count = 0;  
         string result = "";
-        string word = ""; // набираем текущее слово
+        string word = ""; 
 
         for (int i = 0; i < text.Length; i++)
         {
             char c = text[i];
 
-            // пробел и знаки препинания означают конец слова
             if (c == ' ' || c == ',' || c == '.' || c == '!' || c == '?' || c == ';' || c == ':')
             {
                 if (word != "")
@@ -42,7 +41,6 @@ class Program
             }
         }
 
-        // проверяем последнее слово в конце текста
         if (word != "")
         {
             if (word.ToLower() == badWord.ToLower())
