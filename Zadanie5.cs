@@ -2,11 +2,11 @@ using System;
 
 class Magazine
 {
-    private string name;        // название журнала
-    private string foundation;  // год основания
-    private string description; // описание журнала
-    private string phone;       // контактный телефон
-    private string email;       // контактный e-mail
+    private string name;        
+    private string foundation;  
+    private string description; 
+    private string phone;       
+    private string email;       
 
     // Метод для ввода данных
     public void Input()
