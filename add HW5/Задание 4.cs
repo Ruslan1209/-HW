@@ -1,79 +1,39 @@
-// Задание 4. Абстрактный класс Worker и его наследники
-// У Worker есть абстрактный метод Print(), каждый работник
-// выводит свою информацию по-своему (переопределяет метод)
-
 using System;
 
-// Абстрактный базовый класс
 abstract class Worker
 {
-    // Абстрактный метод: в базовом классе тела нет,
-    // каждый наследник обязан написать его сам
     public abstract void Print();
 }
 
-// Президент
 class President : Worker
 {
-    private string name;
-
-    public President(string name)
-    {
-        this.name = name;
-    }
-
-    // Переопределяем метод Print
     public override void Print()
     {
-        Console.WriteLine(name + " - президент компании. Руководит всей компанией.");
+        Console.WriteLine("Президент: руководит компанией, подписывает важные документы");
     }
 }
 
-// Охранник
 class Security : Worker
 {
-    private string name;
-
-    public Security(string name)
-    {
-        this.name = name;
-    }
-
     public override void Print()
     {
-        Console.WriteLine(name + " - охранник. Охраняет офис и следит за порядком.");
+        Console.WriteLine("Охранник: следит за порядком на объекте");
     }
 }
 
-// Менеджер
 class Manager : Worker
 {
-    private string name;
-
-    public Manager(string name)
-    {
-        this.name = name;
-    }
-
     public override void Print()
     {
-        Console.WriteLine(name + " - менеджер. Управляет командой и решает задачи.");
+        Console.WriteLine("Менеджер: ведёт клиентов и управляет отделом");
     }
 }
 
-// Инженер
 class Engineer : Worker
 {
-    private string name;
-
-    public Engineer(string name)
-    {
-        this.name = name;
-    }
-
     public override void Print()
     {
-        Console.WriteLine(name + " - инженер. Разрабатывает технические решения.");
+        Console.WriteLine("Инженер: проектирует и разрабатывает технику");
     }
 }
 
@@ -81,18 +41,15 @@ class Program
 {
     static void Main()
     {
-        // Создаём четырёх работников
-        Worker president = new President("Иван Петров");
-        Worker security = new Security("Сергей Смирнов");
-        Worker manager = new Manager("Анна Иванова");
-        Worker engineer = new Engineer("Дмитрий Соколов");
+        Worker[] workers = new Worker[4];
+        workers[0] = new President();
+        workers[1] = new Security();
+        workers[2] = new Manager();
+        workers[3] = new Engineer();
 
-        // Вызываем Print у каждого
-        president.Print();
-        security.Print();
-        manager.Print();
-        engineer.Print();
-
-        Console.ReadKey();
+        foreach (Worker w in workers)
+        {
+            w.Print();
+        }
     }
 }
