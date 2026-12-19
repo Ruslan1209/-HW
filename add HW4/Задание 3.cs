@@ -1,92 +1,62 @@
-// Задание 3. Класс "Заграничный паспорт"
-// Если данные неправильные - выбрасывается исключение
-
 using System;
 
-public class ForeignPassport
+class ForeignPassport
 {
-    // Поля класса
-    private string passportNumber; // номер паспорта
-    private string fullName;       // ФИО владельца
-    private DateTime issueDate;    // дата выдачи
+    public string Number;   
+    public string FullName; 
+    public DateTime IssueDate; 
 
-    // Конструктор: принимает данные и проверяет их
-    public ForeignPassport(string passportNumber, string fullName, DateTime issueDate)
+    public ForeignPassport(string number, string fullName, DateTime issueDate)
     {
-        if (string.IsNullOrEmpty(passportNumber))
-        {
+        if (string.IsNullOrEmpty(number))
             throw new ArgumentException("Номер паспорта не может быть пустым!");
-        }
-
-        // Номер должен состоять из цифр
-        foreach (char c in passportNumber)
-        {
-            if (!char.IsDigit(c))
-            {
-                throw new ArgumentException("Номер паспорта должен состоять только из цифр!");
-            }
-        }
 
         if (string.IsNullOrEmpty(fullName))
-        {
             throw new ArgumentException("ФИО не может быть пустым!");
-        }
 
         if (issueDate > DateTime.Now)
-        {
             throw new ArgumentException("Дата выдачи не может быть в будущем!");
-        }
 
-        // Если всё хорошо - сохраняем данные в поля
-        this.passportNumber = passportNumber;
-        this.fullName = fullName;
-        this.issueDate = issueDate;
+        this.Number = number;
+        this.FullName = fullName;
+        this.IssueDate = issueDate;
     }
 
-    // Вывод информации о паспорте
     public void Print()
     {
-        Console.WriteLine("--- ЗАГРАНИЧНЫЙ ПАСПОРТ ---");
-        Console.WriteLine("Номер: " + passportNumber);
-        Console.WriteLine("ФИО:   " + fullName);
-        Console.WriteLine("Дата выдачи: " + issueDate.ToShortDateString());
-        Console.WriteLine();
+        Console.WriteLine("Паспорт № " + Number);
+        Console.WriteLine("Владелец: " + FullName);
+        Console.WriteLine("Дата выдачи: " + IssueDate.ToShortDateString());
     }
 }
 
-while (true)
+class Program
 {
-    Console.WriteLine("=== ЗАГРАНИЧНЫЙ ПАСПОРТ ===");
-    Console.Write("Введите номер паспорта (или exit для выхода): ");
-    string number = Console.ReadLine();
-
-    if (number == "exit")
+    static void Main()
     {
-        break;
-    }
+        try
+        {
+            Console.Write("Введите номер паспорта: ");
+            string number = Console.ReadLine();
 
-    Console.Write("Введите ФИО: ");
-    string name = Console.ReadLine();
+            Console.Write("Введите ФИО: ");
+            string fullName = Console.ReadLine();
 
-    Console.Write("Введите дату выдачи (день.месяц.год): ");
-    string dateText = Console.ReadLine();
+            Console.Write("Введите дату выдачи (год-месяц-день, например 2020-05-15): ");
+            DateTime date = DateTime.Parse(Console.ReadLine());
 
-    try
-    {
-        // Пробуем создать паспорт
-        ForeignPassport passport = new ForeignPassport(number, name, DateTime.Parse(dateText));
-        passport.Print();
+            ForeignPassport passport = new ForeignPassport(number, fullName, date);
+            Console.WriteLine();
+            Console.WriteLine("Паспорт успешно создан:");
+            passport.Print();
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Ошибка: дата введена неправильно!");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine("Ошибка: " + ex.Message);
+        }
     }
-    catch (ArgumentException ex)
-    {
-        // Наши проверки: пустой номер, буквы в номере, дата из будущего
-        Console.WriteLine("Ошибка: " + ex.Message);
-    }
-    catch (FormatException)
-    {
-        // Дата введена неправильно
-        Console.WriteLine("Ошибка: неправильный формат даты!");
-    }
-
-    Console.WriteLine();
 }
