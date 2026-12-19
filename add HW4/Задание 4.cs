@@ -1,80 +1,81 @@
-// Задание 4. Логическое выражение
-// Пользователь вводит строку типа "3 > 2", программа выводит true или false
+using System;
 
-while (true)
+class Program
 {
-    Console.WriteLine("=== ЛОГИЧЕСКОЕ ВЫРАЖЕНИЕ ===");
-    Console.Write("Введите выражение (или exit для выхода): ");
-    string input = Console.ReadLine();
-
-    if (input == "exit")
+    static void Main()
     {
-        break;
-    }
-
-    try
-    {
-        int result = Evaluate(input);
-        Console.WriteLine("Результат: " + (result == 1 ? "true" : "false"));
-    }
-    catch (FormatException)
-    {
-        // Число введено неправильно
-        Console.WriteLine("Ошибка: неправильное число!");
-    }
-    catch (OverflowException)
-    {
-        // Число слишком большое для типа int
-        Console.WriteLine("Ошибка: число выходит за границы типа int!");
-    }
-    catch (ArgumentException ex)
-    {
-        // Нет оператора или пустая строка
-        Console.WriteLine("Ошибка: " + ex.Message);
-    }
-
-    Console.WriteLine();
-}
-
-// Функция разбивает строку и сравнивает числа
-int Evaluate(string expression)
-{
-    // Сначала ищем двухсимвольные операторы,
-    // чтобы "3 <= 5" не принять за "3 < 5"
-    string[] twoCharOps = { "<=", ">=", "==", "!=" };
-    string[] oneCharOps = { "<", ">" };
-
-    foreach (string op in twoCharOps)
-    {
-        int pos = expression.IndexOf(op);
-        if (pos >= 0)
+        try
         {
-            string left = expression.Substring(0, pos).Trim();
-            string right = expression.Substring(pos + op.Length).Trim();
-            int a = int.Parse(left);
-            int b = int.Parse(right);
+            Console.Write("Введите выражение (например, 3 > 2): ");
+            string input = Console.ReadLine().Replace(" ", "");
 
-            if (op == "<=") return a <= b ? 1 : 0;
-            if (op == ">=") return a >= b ? 1 : 0;
-            if (op == "==") return a == b ? 1 : 0;
-            if (op == "!=") return a != b ? 1 : 0;
+            int pos;
+            int leftNumber;
+            int rightNumber;
+            string op;
+
+            if (input.Contains("<="))
+            {
+                op = "<=";
+                pos = input.IndexOf("<=");
+            }
+            else if (input.Contains(">="))
+            {
+                op = ">=";
+                pos = input.IndexOf(">=");
+            }
+            else if (input.Contains("=="))
+            {
+                op = "==";
+                pos = input.IndexOf("==");
+            }
+            else if (input.Contains("!="))
+            {
+                op = "!=";
+                pos = input.IndexOf("!=");
+            }
+            else if (input.Contains("<"))
+            {
+                op = "<";
+                pos = input.IndexOf("<");
+            }
+            else if (input.Contains(">"))
+            {
+                op = ">";
+                pos = input.IndexOf(">");
+            }
+            else
+            {
+                throw new ArgumentException("В строке нет оператора сравнения!");
+            }
+
+            string leftPart = input.Substring(0, pos);
+            string rightPart = input.Substring(pos + op.Length);
+
+            leftNumber = int.Parse(leftPart);
+            rightNumber = int.Parse(rightPart);
+
+            bool result = false;
+
+            switch (op)
+            {
+                case "<": result = leftNumber < rightNumber; break;
+                case ">": result = leftNumber > rightNumber; break;
+                case "<=": result = leftNumber <= rightNumber; break;
+                case ">=": result = leftNumber >= rightNumber; break;
+                case "==": result = leftNumber == rightNumber; break;
+                case "!=": result = leftNumber != rightNumber; break;
+            }
+
+            Console.WriteLine("Результат: " + result);
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Ошибка: в выражении должно быть только два целых числа и оператор!");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine("Ошибка: " + ex.Message);
         }
     }
-
-    foreach (string op in oneCharOps)
-    {
-        int pos = expression.IndexOf(op);
-        if (pos >= 0)
-        {
-            string left = expression.Substring(0, pos).Trim();
-            string right = expression.Substring(pos + op.Length).Trim();
-            int a = int.Parse(left);
-            int b = int.Parse(right);
-
-            if (op == "<") return a < b ? 1 : 0;
-            if (op == ">") return a > b ? 1 : 0;
-        }
-    }
-
-    throw new ArgumentException("В строке нет оператора <, >, <=, >=, == или !=!");
 }
