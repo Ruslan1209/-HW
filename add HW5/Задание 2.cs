@@ -1,77 +1,77 @@
-// Задание 2. Базовый класс "Устройство" и производные классы
-// У каждого устройства есть имя и характеристики,
-// а также методы Sound, Show и Desc
-
 using System;
 
-// Базовый класс
 class Device
 {
-    protected string name; // имя устройства
-    protected string desc; // описание (характеристики)
+    protected string Name;
+    protected string Description;
 
-    // Конструктор задаёт имя и описание
-    public Device(string name, string desc)
+    public Device(string name, string description)
     {
-        this.name = name;
-        this.desc = desc;
+        Name = name;
+        Description = description;
     }
 
-    // Показывает название устройства
-    public virtual void Show()
+    public virtual void Sound()
     {
-        Console.WriteLine("Устройство: " + name);
+        Console.WriteLine("Какой-то звук");
     }
 
-    // Показывает описание устройства
-    public virtual void Desc()
+    public void Show()
     {
-        Console.WriteLine("Описание: " + desc);
+        Console.WriteLine("Устройство: " + Name);
+    }
+
+    public void Desc()
+    {
+        Console.WriteLine("Описание: " + Description);
     }
 }
 
-// Чайник
 class Kettle : Device
 {
-    public Kettle() : base("Чайник", "Электрический, 2 литра, 2000 Вт") { }
-
-    // Издаёт звук устройства
-    public void Sound()
+    public Kettle() : base("Чайник", "Электрический чайник, 2 литра, 2000 Вт")
     {
-        Console.WriteLine("Чайник шипит: пшшшш!");
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Чайник: буль-буль");
     }
 }
 
-// Микроволновка
 class Microwave : Device
 {
-    public Microwave() : base("Микроволновка", "Мощность 800 Вт, есть гриль") { }
-
-    public void Sound()
+    public Microwave() : base("Микроволновка", "Микроволновая печь, 800 Вт")
     {
-        Console.WriteLine("Микроволновка гудит: вууум, динь!");
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Микроволновка: вжжж");
     }
 }
 
-// Автомобиль
 class Car : Device
 {
-    public Car() : base("Автомобиль", "Бензиновый, 150 лошадиных сил") { }
-
-    public void Sound()
+    public Car() : base("Автомобиль", "Легковой автомобиль, 150 лошадиных сил")
     {
-        Console.WriteLine("Автомобиль сигналит: биип-биип!");
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Автомобиль: вр-р-р");
     }
 }
 
-// Пароход
-class Steamship : Device
+class Ship : Device
 {
-    public Steamship() : base("Пароход", "Грузовой, скорость 30 км/ч") { }
-
-    public void Sound()
+    public Ship() : base("Пароход", "Пассажирский пароход, 10000 тонн")
     {
-        Console.WriteLine("Пароход гудит: ууу-ууу!");
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Пароход: гудок");
     }
 }
 
@@ -82,9 +82,8 @@ class Program
         Kettle kettle = new Kettle();
         Microwave microwave = new Microwave();
         Car car = new Car();
-        Steamship steamship = new Steamship();
+        Ship ship = new Ship();
 
-        // Показываем каждое устройство: название, звук, описание
         kettle.Show();
         kettle.Sound();
         kettle.Desc();
@@ -100,10 +99,9 @@ class Program
         car.Desc();
         Console.WriteLine();
 
-        steamship.Show();
-        steamship.Sound();
-        steamship.Desc();
-
-        Console.ReadKey();
+        ship.Show();
+        ship.Sound();
+        ship.Desc();
     }
 }
+
