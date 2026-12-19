@@ -1,96 +1,88 @@
-// Задание 3. Базовый класс "Музыкальный инструмент" и производные классы
-// У каждого инструмента есть имя и характеристики,
-// а также методы Sound, Show, Desc и History
-
 using System;
 
-// Базовый класс
 class MusicalInstrument
 {
-    protected string name; // название инструмента
-    protected string desc; // характеристики
+    protected string Name;
+    protected string Description;
 
-    // Конструктор задаёт имя и характеристики
-    public MusicalInstrument(string name, string desc)
+    public MusicalInstrument(string name, string description)
     {
-        this.name = name;
-        this.desc = desc;
+        Name = name;
+        Description = description;
     }
 
-    // Показывает название инструмента
-    public virtual void Show()
+    public virtual void Sound()
     {
-        Console.WriteLine("Инструмент: " + name);
+        Console.WriteLine("Какой-то звук");
     }
 
-    // Показывает характеристики
-    public virtual void Desc()
+    public void Show()
     {
-        Console.WriteLine("Описание: " + desc);
+        Console.WriteLine("Инструмент: " + Name);
     }
+
+    public void Desc()
+    {
+        Console.WriteLine("Описание: " + Description);
+    }
+
+    public void History()
+    {
+        Console.WriteLine("История: " + HistoryText);
+    }
+
+    protected string HistoryText;
 }
 
-// Скрипка
 class Violin : MusicalInstrument
 {
-    public Violin() : base("Скрипка", "Струнный смычковый инструмент, 4 струны") { }
-
-    public void Sound()
+    public Violin() : base("Скрипка", "Струнный смычковый инструмент, 4 струны")
     {
-        Console.WriteLine("Скрипка звучит: ля-ля-ля!");
+        HistoryText = "Скрипка появилась в Италии в 16 веке";
     }
 
-    public void History()
+    public override void Sound()
     {
-        Console.WriteLine("Скрипка появилась в Италии в 16 веке.");
+        Console.WriteLine("Скрипка: ии-и-и");
     }
 }
 
-// Тромбон
 class Trombone : MusicalInstrument
 {
-    public Trombone() : base("Тромбон", "Медный духовой инструмент с кулисой") { }
-
-    public void Sound()
+    public Trombone() : base("Тромбон", "Духовой медный инструмент с кулисой")
     {
-        Console.WriteLine("Тромбон звучит: бууу-бууу!");
+        HistoryText = "Тромбон появился в 15 веке в Европе";
     }
 
-    public void History()
+    public override void Sound()
     {
-        Console.WriteLine("Тромбон появился в Европе в 15 веке.");
+        Console.WriteLine("Тромбон: ту-ту-тууу");
     }
 }
 
-// Укулеле
 class Ukulele : MusicalInstrument
 {
-    public Ukulele() : base("Укулеле", "Маленькая гавайская гитара, 4 струны") { }
-
-    public void Sound()
+    public Ukulele() : base("Укулеле", "Гавайская гитара с 4 струнами")
     {
-        Console.WriteLine("Укулеле звучит: динь-динь-динь!");
+        HistoryText = "Укулеле появилась на Гавайях в 19 веке";
     }
 
-    public void History()
+    public override void Sound()
     {
-        Console.WriteLine("Укулеле появилась на Гавайях в 19 веке.");
+        Console.WriteLine("Укулеле: динь-динь");
     }
 }
 
-// Виолончель
 class Cello : MusicalInstrument
 {
-    public Cello() : base("Виолончель", "Большой смычковый инструмент, играют сидя") { }
-
-    public void Sound()
+    public Cello() : base("Виолончель", "Большой струнный смычковый инструмент")
     {
-        Console.WriteLine("Виолончель звучит: дууум-дууум!");
+        HistoryText = "Виолончель появилась в 16 веке в Италии";
     }
 
-    public void History()
+    public override void Sound()
     {
-        Console.WriteLine("Виолончель появилась в Италии в 16 веке.");
+        Console.WriteLine("Виолончель: ум-м-м");
     }
 }
 
@@ -103,7 +95,6 @@ class Program
         Ukulele ukulele = new Ukulele();
         Cello cello = new Cello();
 
-        // Показываем каждый инструмент: название, звук, описание, историю
         violin.Show();
         violin.Sound();
         violin.Desc();
@@ -126,7 +117,5 @@ class Program
         cello.Sound();
         cello.Desc();
         cello.History();
-
-        Console.ReadKey();
     }
 }
