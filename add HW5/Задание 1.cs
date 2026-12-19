@@ -1,58 +1,42 @@
-// Задание 1. Класс Money (деньги) и класс Product (товар)
-// Money - базовый класс: хранит целую часть (доллары) и копейки
-// Product - класс-наследник: товар, у которого можно снизить цену
-
 using System;
 
 class Money
 {
-    // Поля класса: целая часть денег и копейки
-    protected int dollars; // целая часть (доллары)
-    protected int cents;   // копейки
+    public int Dollars;
+    public int Cents;
 
-    // Метод задаёт значения для частей
-    public void SetMoney(int dollars, int cents)
+    public void SetValue(int dollars, int cents)
     {
-        this.dollars = dollars;
-        this.cents = cents;
+        Dollars = dollars;
+        Cents = cents;
     }
 
-    // Метод выводит сумму на экран
     public void Print()
     {
-        Console.WriteLine(dollars + "," + cents.ToString("D2") + "$");
+        Console.WriteLine(Dollars + "," + Cents.ToString("D2") + " доллара");
     }
 }
 
-// Класс Product наследуется от Money (у товара есть цена)
 class Product : Money
 {
-    private string name; // название товара
+    public string Name;
 
-    // Конструктор задаёт название и цену товара
-    public Product(string name, int dollars, int cents)
+    public void SetInfo(string name, int dollars, int cents)
     {
-        this.name = name;
-        SetMoney(dollars, cents);
+        Name = name;
+        SetValue(dollars, cents);
     }
 
-    // Метод уменьшает цену на заданное число
-    public void DecreasePrice(int d, int c)
+    public void DecreasePrice(int cents)
     {
-        cents = cents - c;
-        if (cents < 0)          // если копеек стало меньше нуля,
-        {                       // занимаем у долларов
-            cents = cents + 100;
-            dollars = dollars - 1;
+        int total = Dollars * 100 + Cents - cents;
+        if (total < 0)
+        {
+            Console.WriteLine("Ошибка: цена не может быть меньше нуля");
+            return;
         }
-        dollars = dollars - d;
-    }
-
-    // Метод выводит название и цену товара
-    public void PrintProduct()
-    {
-        Console.Write(name + ": ");
-        Print();
+        Dollars = total / 100;
+        Cents = total % 100;
     }
 }
 
@@ -60,18 +44,13 @@ class Program
 {
     static void Main()
     {
-        // Создаём товар ценой 10 долларов 50 центов
-        Product p = new Product("Хлеб", 10, 50);
-
-        Console.WriteLine("Изначальная цена:");
-        p.PrintProduct();
-
-        // Уменьшаем цену на 2 доллара 75 центов
-        p.DecreasePrice(2, 75);
-
-        Console.WriteLine("Цена после снижения:");
-        p.PrintProduct();
-
-        Console.ReadKey();
+        Product p = new Product();
+        p.SetInfo("Хлеб", 2, 50);
+        Console.WriteLine("Товар: " + p.Name);
+        p.Print();
+        p.DecreasePrice(80);
+        Console.WriteLine("После снижения цены:");
+        p.Print();
+        p.DecreasePrice(500);
     }
 }
