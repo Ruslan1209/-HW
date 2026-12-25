@@ -1,43 +1,30 @@
 using System;
-
-// ================= Задание 3 =================
-// Базовый класс "Музыкальный инструмент" и производные классы:
-// Скрипка, Тромбон, Укулеле, Виолончель.
-
 namespace Homework6
 {
-    // Базовый класс
     class MusicalInstrument
     {
         protected string name;
         protected string description;
-
-        // Конструктор устанавливает имя инструмента и его характеристики
+        
         public MusicalInstrument(string name, string description)
         {
             this.name = name;
             this.description = description;
         }
 
-        // Издает звук инструмента
         public virtual void Sound()
         {
             Console.WriteLine("*Звук инструмента*");
         }
 
-        // Отображает название инструмента
         public virtual void Show()
         {
             Console.WriteLine($"Название: {name}");
         }
-
-        // Отображает описание инструмента
         public virtual void Desc()
         {
             Console.WriteLine($"Описание: {description}");
         }
-
-        // Отображает историю создания инструмента
         public virtual void History()
         {
             Console.WriteLine("История: инструмент создан давно.");
