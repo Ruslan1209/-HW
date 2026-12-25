@@ -1,13 +1,8 @@
 using System;
 
-// ================= Задание 3 =================
-// Базовый класс MusicalInstrument (Музыкальный инструмент)
-// и производные классы: Скрипка, Тромбон, Укулеле, Виолончель.
-// У каждого инструмента: Sound, Show, Desc, History.
 
 namespace Homework6
 {
-    // Базовый класс
     public class MusicalInstrument
     {
         protected string name;
@@ -18,27 +13,22 @@ namespace Homework6
             this.name = name;
             this.characteristics = characteristics;
         }
-
-        // Издает звук инструмента
         public virtual void Sound()
         {
             Console.WriteLine($"{name}: издает звук");
         }
 
-        // Отображает название инструмента
         public virtual void Show()
         {
             Console.WriteLine($"Название: {name}");
         }
 
-        // Отображает описание инструмента
         public virtual void Desc()
         {
             Console.WriteLine($"{name}: {characteristics}");
         }
     }
 
-    // Скрипка
     public class Violin : MusicalInstrument
     {
         public Violin() : base("Скрипка", "Смычковый инструмент, 4 струны, диапазон до 4 октав") { }
@@ -54,7 +44,6 @@ namespace Homework6
         }
     }
 
-    // Тромбон
     public class Trombone : MusicalInstrument
     {
         public Trombone() : base("Тромбон", "Медный духовой инструмент с выдвижной кулисой") { }
@@ -70,7 +59,6 @@ namespace Homework6
         }
     }
 
-    // Укулеле
     public class Ukulele : MusicalInstrument
     {
         public Ukulele() : base("Укулеле", "4 струны, малые размеры, родилась с гавайского языка") { }
@@ -86,7 +74,6 @@ namespace Homework6
         }
     }
 
-    // Виолончель
     public class Cello : MusicalInstrument
     {
         public Cello() : base("Виолончель", "Смычковый инструмент, 4 струны, играют сидя") { }
