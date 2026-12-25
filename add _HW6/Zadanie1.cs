@@ -1,16 +1,10 @@
 using System;
 
-// ================= Задание 1 =================
-// Класс Money для работы с деньгами (одна валюта),
-// на его базе класс Product с уменьшением цены.
-
 namespace Homework6
 {
     public class Money
     {
-        // Целая часть денег (доллары, евро, рубли и т.д.)
         private int whole;
-        // Копейки (центы, евроценты и т.д.)
         private int cents;
 
         public int Whole
@@ -24,7 +18,6 @@ namespace Homework6
             get { return cents; }
             set
             {
-                // Копейки не могут быть отрицательными или больше 99
                 if (value < 0 || value > 99)
                 {
                     Console.WriteLine("Ошибка: копейки должны быть от 0 до 99");
@@ -33,32 +26,22 @@ namespace Homework6
                 cents = value;
             }
         }
-
-        // Конструктор по умолчанию
         public Money() : this(0, 0) { }
-
-        // Конструктор с параметрами
         public Money(int whole, int cents)
         {
             this.whole = whole;
             Cents = cents; // используем свойство с проверкой
         }
-
-        // Задать значения частей
         public void SetMoney(int whole, int cents)
         {
             Whole = whole;
             Cents = cents;
         }
-
-        // Вывод суммы на экран
         public virtual void Print()
         {
             Console.WriteLine($"{Whole}.{Cents:D2}");
         }
     }
-
-    // Класс Product на базе Money
     public class Product : Money
     {
         private string name;
@@ -75,8 +58,6 @@ namespace Homework6
         {
             this.name = name;
         }
-
-        // Метод, позволяющий уменьшить цену на заданное число (в копейках)
         public void DecreasePrice(int whole, int cents)
         {
             int total = Whole * 100 + Cents;
