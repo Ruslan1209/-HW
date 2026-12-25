@@ -1,37 +1,24 @@
 using System;
 
-// ================= Задание 2 =================
-// Базовый класс "Устройство" и производные классы:
-// Чайник, Микроволновка, Автомобиль, Пароход.
-
 namespace Homework6
 {
-    // Базовый класс
     class Device
     {
         protected string name;
         protected string description;
-
-        // Конструктор устанавливает имя устройства и его характеристики
         public Device(string name, string description)
         {
             this.name = name;
             this.description = description;
         }
-
-        // Издает звук устройства
         public virtual void Sound()
         {
             Console.WriteLine("*Звук устройства*");
         }
-
-        // Отображает название устройства
         public virtual void Show()
         {
             Console.WriteLine($"Название: {name}");
         }
-
-        // Отображает описание устройства
         public virtual void Desc()
         {
             Console.WriteLine($"Описание: {description}");
