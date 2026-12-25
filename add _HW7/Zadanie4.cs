@@ -1,13 +1,8 @@
 using System;
 
-// ================= Задание 4 =================
-// Абстрактный базовый класс Worker с методом Print().
-// Четыре производных класса: President, Security, Manager, Engineer.
-// Метод Print() переопределен для каждого типа работника.
 
 namespace Homework6
 {
-    // Абстрактный базовый класс
     public abstract class Worker
     {
         protected string name;
@@ -16,12 +11,9 @@ namespace Homework6
         {
             this.name = name;
         }
-
-        // Абстрактный метод — каждый наследник реализует его по-своему
         public abstract void Print();
     }
 
-    // Президент
     public class President : Worker
     {
         public President(string name) : base(name) { }
@@ -32,7 +24,6 @@ namespace Homework6
         }
     }
 
-    // Охранник
     public class Security : Worker
     {
         public Security(string name) : base(name) { }
@@ -43,7 +34,6 @@ namespace Homework6
         }
     }
 
-    // Менеджер
     public class Manager : Worker
     {
         public Manager(string name) : base(name) { }
@@ -54,7 +44,6 @@ namespace Homework6
         }
     }
 
-    // Инженер
     public class Engineer : Worker
     {
         public Engineer(string name) : base(name) { }
