@@ -1,13 +1,7 @@
 using System;
 
-// ================= Задание 4 =================
-// Абстрактный класс Worker с методом Print().
-// Производные классы: President, Security, Manager, Engineer
-// переопределяют Print() для вывода информации о каждом работнике.
-
 namespace Homework6
 {
-    // Абстрактный базовый класс
     abstract class Worker
     {
         protected string name;
@@ -17,7 +11,6 @@ namespace Homework6
             this.name = name;
         }
 
-        // Абстрактный метод вывода информации
         public abstract void Print();
     }
 
